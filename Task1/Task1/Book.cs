@@ -2,45 +2,40 @@
 
 public class Book
 {
-    private string _title;
-    private string _author;
-    private int _date;
-    private double _price;
-    private string _unique;
-    private BookStatus _status = BookStatus.Available;
-
-    public string Title { get { return _title; } }
-    public string Author { get { return _author; } }
-    public string Unique { get { return _unique; } }
-    public BookStatus Status { get { return _status; }
+    public string Title { get; }
+    public string Author { get; }
+    public int Date { get; }
+    public double Price { get; }
+    public string Unique { get; }
+    public BookStatus Status { get; set; } = BookStatus.Available;
       
-    }
+    
     
 
     public Book(string title, string author, int date, double price, string unique)
     {
-        _title = title;
-        _author = author;
-        _date = date;
-        _price = price;
-        _unique = unique;
+        Title = title;
+        Author = author;
+        Date = date;
+        Price = price;
+        Unique = unique;
     }
 
-    public bool canGetBook()
+    public bool CanGetBook()
     {
-        if (_status == BookStatus.Available)
+        if (Status == BookStatus.Available)
         {
-            _status = BookStatus.IsUse;
+            Status = BookStatus.IsUse;
             return true;
         }
          return false;
     }
     
-    public bool canReturnBook()
+    public bool CanReturnBook()
     {
-        if (_status == BookStatus.IsUse)
+        if (Status == BookStatus.IsUse)
         {
-            _status = BookStatus.Available;
+            Status = BookStatus.Available;
             return true;
         }
         return false;
@@ -48,13 +43,6 @@ public class Book
 
     public override string ToString()
     {
-        return "Title: " + _title + ", Author: " + _author + ", Date: " + _date + ", Price: " + _price + ", Unique: " + _unique;
+        return "Title: " + Title + ", Author: " + Author + ", Date: " + Date + ", Price: " + Price + ", Unique: " + Unique + ", Status:"+Status;
     }
-    
-    
-    
-    
-
-    
-
 }
