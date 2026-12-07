@@ -32,38 +32,10 @@ public class JSONRepository: ILibrary
         return Books;
     }
 
-     public bool DeleteBook(string unique)
+     public void DeleteBook(Book book)
      {
-        var deleteBook = Books.
-            Where(b=>b.Unique == unique ).FirstOrDefault();
-        if (deleteBook == null)
-            return false;
-        
-        Books.Remove(deleteBook);
+        Books.Remove(book);
         Save();
-        return true;
-     }
-
-     public List<Book> FindBookAuthor(string author)
-     {
-         return Books.Where(b => b.Author == author).ToList();
-     }
-
-     public List<Book> FindBookTitle(string title)
-     {
-         return Books.Where(b => b.Title == title).ToList();
-     }
-
-     public Book ProcessReturnBook(string unique)
-     {
-         var book = Books.Where(b => b.Unique == unique).FirstOrDefault();
-         return book;
-     }
-
-     public Book ProcessGetBook(string unique)
-     {
-         var book = Books.Where(b => b.Unique == unique).FirstOrDefault();
-         return book;
      }
      
      public void Save()

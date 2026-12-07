@@ -14,7 +14,7 @@ public class Application
    {
       while (status)
       {
-         TitleText();
+         PrintTitleText();
          if (!Int32.TryParse(Console.ReadLine(), out int startApp))
          {
             Console.WriteLine("Please enter a valid number");
@@ -56,7 +56,7 @@ public class Application
       }
    }
    
-   void TitleText()
+   void PrintTitleText()
    {
       Console.Write(@"
 1 - Add Book

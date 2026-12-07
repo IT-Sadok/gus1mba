@@ -25,12 +25,12 @@ public class InputReader
                 throw new ArgumentException("Book author cannot be empty");
             }
             Console.Write("Enter book year: ");
-            if (!Int32.TryParse(Console.ReadLine(), out int year))
+            if (!int.TryParse(Console.ReadLine(), out int year))
             {
                 throw new Exception(("Invalid year"));
             }
             Console.Write("Enter book price: ");
-            if (!Double.TryParse(Console.ReadLine(), out double price))
+            if (!Decimal.TryParse(Console.ReadLine(), out decimal price))
             {
                  throw new Exception("Invalid price");
             }
@@ -47,7 +47,7 @@ public class InputReader
     
     public void GetAllBooks()
     {
-        foreach (var book in serviceLibrary.GetAllBooks())
+        foreach (var book in serviceLibrary.PrintAllBooks())
         {
             Console.WriteLine(book.ToString());
         }
@@ -118,7 +118,7 @@ public class InputReader
             throw new ArgumentException("Book unique cannot be empty");
         }
 
-        if (serviceLibrary.ProceessReturnBook(unique).CanReturnBook())
+        if (serviceLibrary.FindBookUniqueCode(unique).CanReturnBook())
         {
             Console.WriteLine("Book returned");
         }
@@ -138,7 +138,7 @@ public class InputReader
             throw new ArgumentException("Book unique cannot be empty");
         }
 
-        if (serviceLibrary.ProceessReturnBook(unique).CanGetBook())
+        if (serviceLibrary.FindBookUniqueCode(unique).CanGetBook())
         {
             Console.WriteLine("You get book");
         }

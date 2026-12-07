@@ -6,13 +6,9 @@ public interface ILibrary
 {
      public void AddBook(Book book);
      public List<Book> GetAllBooks();
-
-     public bool DeleteBook(string unique);
+     public void DeleteBook(Book book);
+    
      
-     public List<Book> FindBookAuthor(string author);
-     public List<Book> FindBookTitle(string title);
-     public Book ProcessReturnBook(string unique);
-     public Book ProcessGetBook(string unique);
      
      
 
