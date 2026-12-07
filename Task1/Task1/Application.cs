@@ -4,7 +4,7 @@ public class Application
 {
    public readonly InputReader inputReader;
 
-   private bool status = true;
+   private bool ApplicationRunning = true;
 
    public Application(InputReader inputer)
    {
@@ -12,7 +12,7 @@ public class Application
    }
    public void StartApplication()
    {
-      while (status)
+      while (ApplicationRunning)
       {
          PrintTitleText();
          if (!Int32.TryParse(Console.ReadLine(), out int startApp))
@@ -46,7 +46,7 @@ public class Application
                   inputReader.GetAllBookTitles();
                   break;
                case 0:
-                  status = false;
+                  ApplicationRunning = false;
                   break;
                default:
                   Console.WriteLine("Please enter a valid number");

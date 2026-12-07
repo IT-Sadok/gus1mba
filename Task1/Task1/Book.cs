@@ -6,22 +6,22 @@ public class Book
     public string Author { get; }
     public int Date { get; }
     public decimal Price { get; }
-    public string IDBook { get; }
+    public string Id { get; }
     public BookStatus Status { get; set; } = BookStatus.Available;
       
     
     
 
-    public Book(string title, string author, int date, decimal price, string idBook)
+    public Book(string title, string author, int date, decimal price, string id)
     {
         Title = title;
         Author = author;
         Date = date;
         Price = price;
-        IDBook = idBook;
+        Id = id;
     }
 
-    public bool CanGetBook()
+    public bool UseBook()
     {
         if (Status == BookStatus.Available)
         {
@@ -31,7 +31,7 @@ public class Book
          return false;
     }
     
-    public bool CanReturnBook()
+    public bool ReturnBook()
     {
         if (Status == BookStatus.InUse)
         {
@@ -43,6 +43,6 @@ public class Book
 
     public override string ToString()
     {
-        return "Title: " + Title + ", Author: " + Author + ", Date: " + Date + ", Price: " + Price + ", Unique: " + IDBook + ", Status:"+Status;
+        return "Title: " + Title + ", Author: " + Author + ", Date: " + Date + ", Price: " + Price + ", Unique: " + Id + ", Status:"+Status;
     }
 }

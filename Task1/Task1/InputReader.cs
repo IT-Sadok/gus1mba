@@ -12,36 +12,7 @@ public class InputReader
         public void AddBook()
         {
             Console.WriteLine("Adding book");
-            Console.Write("Enter book title: ");
-            var title = Console.ReadLine();
-            if (string.IsNullOrEmpty(title))
-            {
-                throw new ArgumentException("Book title cannot be empty");
-            }
-            Console.Write("Enter book author: ");
-            var author = Console.ReadLine();
-            if (string.IsNullOrEmpty(author))
-            {
-                throw new ArgumentException("Book author cannot be empty");
-            }
-            Console.Write("Enter book year: ");
-            if (!int.TryParse(Console.ReadLine(), out int year))
-            {
-                throw new Exception(("Invalid year"));
-            }
-            Console.Write("Enter book price: ");
-            if (!Decimal.TryParse(Console.ReadLine(), out decimal price))
-            {
-                 throw new Exception("Invalid price");
-            }
-            Console.Write("Enter book unique: ");
-            var unique = Console.ReadLine();
-            if (string.IsNullOrEmpty(unique))
-            {
-                throw new ArgumentException("Book author cannot be empty");
-            }
-            Book book = new Book(title, author, year, price, unique);
-            serviceLibrary.AddBook(book);
+            serviceLibrary.AddBook(ReturnTitle(), ReturnAuthor(), ReturnYear(), ReturnPrice(), ReturnIdBook());
             Console.WriteLine("Book added");
         }
     
@@ -55,13 +26,8 @@ public class InputReader
 
     public void DeleteBook()
     {
-        Console.WriteLine("Enter book unique: ");
-        var unique = Console.ReadLine();
-        if (string.IsNullOrEmpty(unique))
-        {
-            throw new ArgumentException("Book unique cannot be empty");
-        }
-        else if (serviceLibrary.DeleteBook(unique))
+        var id = ReturnIdBook();
+        if (serviceLibrary.DeleteBook(id))
         {
             Console.WriteLine("Book deleted");
         }
@@ -73,16 +39,11 @@ public class InputReader
 
     public void GetAllBookAuthors()
     {
-        Console.WriteLine("Enter book author: ");
-        var unique = Console.ReadLine();
-        if (string.IsNullOrEmpty(unique))
-        {
-            throw new ArgumentException("Book author cannot be empty");
-        }
-         if (serviceLibrary.FindBookAuthor(unique).Count >= 1)
+        var author  = ReturnAuthor();
+         if (serviceLibrary.FindBookAuthor(author).Count >= 1)
         {
             Console.WriteLine("Book authors found");
-            foreach (var book in serviceLibrary.FindBookAuthor(unique))
+            foreach (var book in serviceLibrary.FindBookAuthor(author))
             {
                 Console.WriteLine(book.ToString());
             }
@@ -92,16 +53,12 @@ public class InputReader
 
     public void GetAllBookTitles()
     {
-        Console.WriteLine("Enter book title: ");
-        var author = Console.ReadLine();
-        if (string.IsNullOrEmpty(author))
-        {
-            throw new ArgumentException("Book title cannot be empty");
-        }
-        else if (serviceLibrary.FindBookTitle(author).Count >= 1)
+        var title =ReturnTitle();
+        
+        if (serviceLibrary.FindBookTitle(title).Count >= 1)
         {
             Console.WriteLine("Book title found");
-            foreach (var book in serviceLibrary.FindBookTitle(author))
+            foreach (var book in serviceLibrary.FindBookTitle(title))
             {
                 Console.WriteLine(book.ToString());
             }
@@ -111,14 +68,7 @@ public class InputReader
 
     public void ProceessReturnBook()
     {
-        Console.WriteLine("Enter book unique: ");
-        var unique = Console.ReadLine();
-        if (string.IsNullOrEmpty(unique))
-        {
-            throw new ArgumentException("Book unique cannot be empty");
-        }
-
-        if (serviceLibrary.FindBookUniqueCode(unique).CanReturnBook())
+        if (serviceLibrary.FindBookUniqueCode(ReturnIdBook()).ReturnBook())
         {
             Console.WriteLine("Book returned");
         }
@@ -131,17 +81,66 @@ public class InputReader
 
     public void ProceessGetBook()
     {
-        Console.WriteLine("Enter book unique: ");
-        var unique = Console.ReadLine();
-        if (string.IsNullOrEmpty(unique))
-        {
-            throw new ArgumentException("Book unique cannot be empty");
-        }
-
-        if (serviceLibrary.FindBookUniqueCode(unique).CanGetBook())
+        if (serviceLibrary.FindBookUniqueCode(ReturnIdBook()).UseBook())
         {
             Console.WriteLine("You get book");
         }
         else Console.WriteLine("You have problem");
     }
+
+    
+    
+    private string ReturnIdBook()
+    {
+        Console.WriteLine("Enter Id book  : ");
+        var Id = Console.ReadLine();
+        if (string.IsNullOrEmpty(Id))
+        {
+            throw new ArgumentException("Id Book cannot be empty");
+        }
+        return Id;
+    }
+
+    private string ReturnAuthor()
+    {
+        Console.Write("Enter book author: ");
+        var author = Console.ReadLine();
+        if (string.IsNullOrEmpty(author))
+        {
+            throw new ArgumentException("Book author cannot be empty");
+        }
+        return author;
+    }
+
+    private string ReturnTitle()
+    {
+        Console.Write("Enter book title: ");
+        var title = Console.ReadLine();
+        if (string.IsNullOrEmpty(title))
+        {
+            throw new ArgumentException("Book title cannot be empty");
+        }
+        return title;
+    }
+    
+    private int ReturnYear()
+    {
+        Console.Write("Enter book year: ");
+        if (!int.TryParse(Console.ReadLine(), out int year))
+        {
+            throw new Exception(("Invalid year"));
+        }
+        return year;
+    }
+    
+    private decimal ReturnPrice()
+    {
+        Console.Write("Enter book price: ");
+        if (!Decimal.TryParse(Console.ReadLine(), out decimal price))
+        {
+            throw new Exception("Invalid price");
+        }
+        return price;
+    }
 }
+
