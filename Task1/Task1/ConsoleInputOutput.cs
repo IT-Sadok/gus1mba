@@ -1,15 +1,15 @@
 ﻿namespace Task1;
 
-public class InputReader
+public class ConsoleInputOutput
 {
     private readonly ServiceLibrary serviceLibrary;
 
-    public InputReader(ServiceLibrary service)
+    public ConsoleInputOutput(ServiceLibrary service)
     {
         serviceLibrary = service;
     }
 
-    public void AddBook()
+    public void PrintAddBook()
         {
             Console.WriteLine("Adding book");
             serviceLibrary.AddBook(ReturnTitle(), ReturnAuthor(), ReturnYear(), ReturnPrice(), ReturnIdBook());
@@ -24,7 +24,7 @@ public class InputReader
         }
     }
 
-    public void DeleteBook()
+    public void PrintDeleteBook()
     {
         var id = ReturnIdBook();
         if (serviceLibrary.DeleteBookById(id))

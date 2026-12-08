@@ -2,13 +2,13 @@
 
 public class Application
 {
-   private readonly InputReader inputReader;
+   private readonly ConsoleInputOutput _consoleInputOutput;
 
    private bool ApplicationRunning = true;
 
-   public Application(InputReader inputer)
+   public Application(ConsoleInputOutput inputer)
    {
-      inputReader = inputer;
+      _consoleInputOutput = inputer;
    }
    public void StartApplication()
    {
@@ -25,25 +25,25 @@ public class Application
             switch (startApp)
             {
                case 1:
-                  inputReader.AddBook();
+                  _consoleInputOutput.PrintAddBook();
                   break;
                case 2:
-                  inputReader.DeleteBook();
+                  _consoleInputOutput.PrintDeleteBook();
                   break;
                case 3:
-                  inputReader.PrintAllBooks();
+                  _consoleInputOutput.PrintAllBooks();
                   break;
                case 4:
-                  inputReader.PrintProceessGetBook();
+                  _consoleInputOutput.PrintProceessGetBook();
                   break;
                case 5:
-                  inputReader.PrintProceessReturnBook();
+                  _consoleInputOutput.PrintProceessReturnBook();
                   break;
                case 6:
-                  inputReader.PrintBooksByAuthor();
+                  _consoleInputOutput.PrintBooksByAuthor();
                   break;
                case 7:
-                  inputReader.PrintBooksByTitle();
+                  _consoleInputOutput.PrintBooksByTitle();
                   break;
                case 0:
                   ApplicationRunning = false;
