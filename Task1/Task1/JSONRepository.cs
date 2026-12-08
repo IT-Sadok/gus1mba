@@ -7,8 +7,6 @@ public class JSONRepository: ILibrary
 {
     private readonly string _path;
     
-    public List<Book> Books { get; set; }
-    
     private static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
@@ -18,12 +16,11 @@ public class JSONRepository: ILibrary
     public JSONRepository(string path)
     {
         _path = path;
-        Books = Load();
     }
     
-     public void Save()
+     public void Save(List<Book> books)
      {
-         File.WriteAllText(_path, JsonSerializer.Serialize(Books, Options));
+         File.WriteAllText(_path, JsonSerializer.Serialize(books, Options));
      }
 
      public List<Book> Load()

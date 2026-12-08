@@ -2,7 +2,7 @@
 
 public class Application
 {
-   public readonly InputReader inputReader;
+   private readonly InputReader inputReader;
 
    private bool ApplicationRunning = true;
 
@@ -31,19 +31,19 @@ public class Application
                   inputReader.DeleteBook();
                   break;
                case 3:
-                  inputReader.GetAllBooks();
+                  inputReader.PrintAllBooks();
                   break;
                case 4:
-                  inputReader.ProceessGetBook();
+                  inputReader.PrintProceessGetBook();
                   break;
                case 5:
-                  inputReader.ProceessReturnBook();
+                  inputReader.PrintProceessReturnBook();
                   break;
                case 6:
-                  inputReader.GetAllBookAuthors();
+                  inputReader.PrintBooksByAuthor();
                   break;
                case 7:
-                  inputReader.GetAllBookTitles();
+                  inputReader.PrintBooksByTitle();
                   break;
                case 0:
                   ApplicationRunning = false;
@@ -58,19 +58,6 @@ public class Application
    
    void PrintTitleText()
    {
-      Console.Write(@"
-1 - Add Book
-2 - Remove Book
-3 - View Books
-4 - Get Book
-5 - Return Book
-6 - Find Book Author
-7 - Find Book Title
-0 - End app
-
-Enter your choice:
-");
-    
-    
+      Console.Write("1 - Add Book \n2 - Remove Book \n3 - View Books  \n4 - Get Book \n5 - Return Book \n6 - Find Book Author \n7 - Find Book Title \n0 - End app \nEnter your choice:");
    }
 }

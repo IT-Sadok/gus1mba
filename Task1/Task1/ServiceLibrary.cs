@@ -2,35 +2,37 @@
 
 public class ServiceLibrary
 {
-    public readonly ILibrary repository;
+    private readonly ILibrary repository;
+    private readonly List<Book> books;
     public ServiceLibrary( ILibrary r)
     {
         repository = r;
+        books = repository.Load();
     }
 
     public void AddBook(string title, string author, int year, decimal price, string id)
     {
-        foreach (var addBook in repository.Books)
+        foreach (var addBook in books)
         {
             if (addBook.Id == id)
             {
                 throw new Exception("Invalid book ID");
             }
         }
-        repository.Books.Add(new Book(title, author, year, price, id));
-        repository.Save();
+        books.Add(new Book(title, author, year, price, id));
+        repository.Save(books);
     }
     
        
 
-    public List<Book> PrintAllBooks()
+    public List<Book> GetBookList()
     {
-        return repository.Books;
+        return books;
     }
 
-    public bool DeleteBook(string id)
+    public bool DeleteBookById(string id)
     {
-        var deleteBook = repository.Books.
+        var deleteBook = books.
             Where(b=>b.Id == id ).FirstOrDefault();
         if (deleteBook == null)
         {
@@ -38,25 +40,25 @@ public class ServiceLibrary
         }
         else 
         {
-            repository.Books.Remove(deleteBook);
-            repository.Save();
+            books.Remove(deleteBook);
+            repository.Save(books);
             return true;
         }
     }
     
-    public List<Book> FindBookAuthor(string author)
+    public List<Book> GetBooksByAuthor(string author)
     {
-        return repository.Books.Where(b => b.Author == author).ToList();
+        return books.Where(b => b.Author == author).ToList();
     }
 
-    public List<Book> FindBookTitle(string title)
+    public List<Book> GetBooksByTitile(string title)
     {
-        return repository.Books.Where(b => b.Title == title).ToList();
+        return books.Where(b => b.Title == title).ToList();
     }
 
-    public Book FindBookUniqueCode(string unique)
+    public Book GetBookById(string unique)
     {
-        var book = repository.Books.Where(b => b.Id == unique).FirstOrDefault();
+        var book = books.Where(b => b.Id == unique).FirstOrDefault();
         return book;
     }
     

@@ -2,23 +2,23 @@
 
 public class InputReader
 {
-    public readonly ServiceLibrary serviceLibrary;
+    private readonly ServiceLibrary serviceLibrary;
 
     public InputReader(ServiceLibrary service)
     {
         serviceLibrary = service;
     }
 
-        public void AddBook()
+    public void AddBook()
         {
             Console.WriteLine("Adding book");
             serviceLibrary.AddBook(ReturnTitle(), ReturnAuthor(), ReturnYear(), ReturnPrice(), ReturnIdBook());
             Console.WriteLine("Book added");
         }
     
-    public void GetAllBooks()
+    public void PrintAllBooks()
     {
-        foreach (var book in serviceLibrary.PrintAllBooks())
+        foreach (var book in serviceLibrary.GetBookList())
         {
             Console.WriteLine(book.ToString());
         }
@@ -27,7 +27,7 @@ public class InputReader
     public void DeleteBook()
     {
         var id = ReturnIdBook();
-        if (serviceLibrary.DeleteBook(id))
+        if (serviceLibrary.DeleteBookById(id))
         {
             Console.WriteLine("Book deleted");
         }
@@ -37,13 +37,13 @@ public class InputReader
         }
     }
 
-    public void GetAllBookAuthors()
+    public void PrintBooksByAuthor()
     {
         var author  = ReturnAuthor();
-         if (serviceLibrary.FindBookAuthor(author).Count >= 1)
+         if (serviceLibrary.GetBooksByAuthor(author).Count >= 1)
         {
             Console.WriteLine("Book authors found");
-            foreach (var book in serviceLibrary.FindBookAuthor(author))
+            foreach (var book in serviceLibrary.GetBooksByAuthor(author))
             {
                 Console.WriteLine(book.ToString());
             }
@@ -51,14 +51,14 @@ public class InputReader
         else Console.WriteLine("Book authors not found");
     }
 
-    public void GetAllBookTitles()
+    public void PrintBooksByTitle()
     {
         var title =ReturnTitle();
         
-        if (serviceLibrary.FindBookTitle(title).Count >= 1)
+        if (serviceLibrary.GetBooksByTitile(title).Count >= 1)
         {
             Console.WriteLine("Book title found");
-            foreach (var book in serviceLibrary.FindBookTitle(title))
+            foreach (var book in serviceLibrary.GetBooksByTitile(title))
             {
                 Console.WriteLine(book.ToString());
             }
@@ -66,9 +66,9 @@ public class InputReader
         else Console.WriteLine("Book title not found");
     }
 
-    public void ProceessReturnBook()
+    public void PrintProceessReturnBook()
     {
-        if (serviceLibrary.FindBookUniqueCode(ReturnIdBook()).ReturnBook())
+        if (serviceLibrary.GetBookById(ReturnIdBook()).ReturnBook())
         {
             Console.WriteLine("Book returned");
         }
@@ -79,9 +79,9 @@ public class InputReader
        
     }
 
-    public void ProceessGetBook()
+    public void PrintProceessGetBook()
     {
-        if (serviceLibrary.FindBookUniqueCode(ReturnIdBook()).UseBook())
+        if (serviceLibrary.GetBookById(ReturnIdBook()).UseBook())
         {
             Console.WriteLine("You get book");
         }
@@ -136,7 +136,7 @@ public class InputReader
     private decimal ReturnPrice()
     {
         Console.Write("Enter book price: ");
-        if (!Decimal.TryParse(Console.ReadLine(), out decimal price))
+        if (!decimal.TryParse(Console.ReadLine(), out decimal price))
         {
             throw new Exception("Invalid price");
         }
