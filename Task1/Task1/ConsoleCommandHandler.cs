@@ -2,63 +2,74 @@
 
 public class ConsoleCommandHandler
 {
-    private readonly IService serviceLibrary;
+    private readonly IService _serviceLibrary;
 
     public ConsoleCommandHandler(IService service)
     {
-        serviceLibrary = service;
+        _serviceLibrary = service;
     }
 
-    public void AddBook(string title, string author, int year, decimal price, string id)
-        {
-            serviceLibrary.AddBook(title, author, year, price, id);
-        }
+    public void AddBook()
+    {
+        var title = ReadString("\nEnter Book Title:");
+        var author = ReadString("Enter Author:");
+        var year = ReadInt("Enter Year:");
+        var price = ReadDecimal("Enter Price:");
+        var id = ReadString("Enter Id:");
+        _serviceLibrary.AddBook(title, author, year, price, id);
+    }
     
     public IReadOnlyList<Book> GetAllBooks()
     {
-        return serviceLibrary.GetBookList();
+        return _serviceLibrary.GetBookList();
     }
 
-    public bool DeleteBook(string id)
+    public bool DeleteBook()
     {
-        return serviceLibrary.DeleteBookById(id);
+        var id = ReadString("Enter Id:");   
+        return _serviceLibrary.DeleteBookById(id);
     }
 
-    public List<Book> GetBooksByAuthor(string author)
+    public List<Book> GetBooksByAuthor()
     {
-        return serviceLibrary.GetBooksByAuthor(author);
+        var author = ReadString("Enter Author:");
+        return _serviceLibrary.GetBooksByAuthor(author);
     }
 
-    public List<Book> GetBooksByTitle(string title)
+    public List<Book> GetBooksByTitle()
     {
-        return serviceLibrary.GetBooksByTitle(title);
+        var title = ReadString("Enter Book Title:");
+        return _serviceLibrary.GetBooksByTitle(title);
     }
 
    
 
-    public BookSearchStatus BorrowBook(string id)
+    public BookSearchStatus BorrowBook()
     {
-        return serviceLibrary.BorrowBook(id);
+        var id = ReadString("Enter Book Id:");
+        return _serviceLibrary.BorrowBook(id);
     }
 
-    public BookSearchStatus ReturnBook(string id)
+    public BookSearchStatus ReturnBook()
     {
-        return serviceLibrary.ReturnBook(id);
+        var id = ReadString("Enter Book Id:");
+        return _serviceLibrary.ReturnBook(id);
     }
     
-    public string ReadString()
+    private string ReadString(string message)
     {
+        Console.WriteLine(message);
         var line = Console.ReadLine(); 
         if (string.IsNullOrEmpty(line))
         {
             throw new ArgumentException("Text cannot be empty");
         }
-
         return line;
     }
 
-    public int ReadInt()
+    private int ReadInt(string message)
     {
+        Console.WriteLine(message);
         if (!int.TryParse(Console.ReadLine(), out int input))
         {
             throw new Exception("Invalid year");
@@ -66,8 +77,9 @@ public class ConsoleCommandHandler
         return input;
     }
 
-    public decimal ReadDecimal()
+    private decimal ReadDecimal(string message)
     {
+        Console.WriteLine(message);
         if (!decimal.TryParse(Console.ReadLine(), out decimal price))
         {
             throw new Exception("Invalid price");

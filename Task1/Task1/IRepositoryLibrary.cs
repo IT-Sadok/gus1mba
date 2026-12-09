@@ -1,6 +1,4 @@
-﻿using System.Reflection.Metadata;
-
-namespace Task1;
+﻿namespace Task1;
 
 public interface IRepositoryLibrary
 {

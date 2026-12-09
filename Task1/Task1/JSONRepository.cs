@@ -1,6 +1,4 @@
-﻿using System.Xml.Linq;
-
-namespace Task1;
+﻿namespace Task1;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 public class JSONRepository: IRepositoryLibrary

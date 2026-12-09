@@ -4,7 +4,7 @@ public class Application
 {
    private readonly ConsoleCommandHandler _consoleCommandHandler;
 
-   private bool ApplicationRunning = true;
+   private bool _applicationRunning = true;
 
    public Application(ConsoleCommandHandler inputer)
    {
@@ -12,7 +12,7 @@ public class Application
    }
    public void StartApplication()
    {
-      while (ApplicationRunning)
+      while (_applicationRunning)
       {
          PrintTitleText();
          if (!int.TryParse(Console.ReadLine(), out int startApp))
@@ -46,7 +46,7 @@ public class Application
                   PrintBooksByTitle();
                   break;
                case 0:
-                  ApplicationRunning = false;
+                  _applicationRunning = false;
                   break;
                default:
                   Console.WriteLine("Please enter a valid number");
@@ -58,36 +58,19 @@ public class Application
    
    void PrintTitleText()
    {
-      Console.Write("1 - Add Book \n2 - Remove Book \n3 - View Books  \n4 - Get Book \n5 - Return Book \n6 - Find Book Author \n7 - Find Book Title \n0 - End app \nEnter your choice:\n");
+      Console.Write("1 - Add Book \n2 - Remove Book \n3 - View Books  \n4 - Get Book \n5 - Return Book \n6 - Find Book Author \n7 - Find Book Title \n0 - End app \n\nEnter your choice: ");
    }
    
    void PrintAddBook()
    {
-      Console.WriteLine("Add Book");
-      Console.WriteLine("Enter Title:");
-      var title = _consoleCommandHandler.ReadString();
-      Console.WriteLine("Enter Author:}");
-      var author = _consoleCommandHandler.ReadString();
-      Console.WriteLine("Enter Year: }");
-      var year = _consoleCommandHandler.ReadInt();
-      Console.WriteLine("Enter Price: }");
-      var price = _consoleCommandHandler.ReadDecimal();
-      Console.WriteLine("Enter Book Id: }");
-      var bookId = _consoleCommandHandler.ReadString();
-      _consoleCommandHandler.AddBook(title, author, year, price, bookId);
+      _consoleCommandHandler.AddBook();
    }
 
    void PrintDeleteBook()
    {
-      Console.WriteLine("Enter Book Id:");
-      var bookId = _consoleCommandHandler.ReadString();
-      if (_consoleCommandHandler.DeleteBook(bookId))
+      if (_consoleCommandHandler.DeleteBook())
       {
-         Console.WriteLine("Book deleted");
-      }
-      else
-      {
-         Console.WriteLine("Book not found");
+         Console.WriteLine("\nBook deleted");
       }
       
    }
@@ -102,29 +85,29 @@ public class Application
 
    void PrintBorrowBook()
    {
-      Console.WriteLine("Enter Book Id:");
-      var id = _consoleCommandHandler.ReadString();
-      if (_consoleCommandHandler.BorrowBook(id) == BookSearchStatus.CorrectFound)
-      {
+      Console.WriteLine("\nEnter Book Id:");
+      
+      var borrowBook = _consoleCommandHandler.BorrowBook();
+
+      if (borrowBook == BookSearchStatus.CorrectFound)
          Console.WriteLine("You get book");
-      }
-      else if (_consoleCommandHandler.BorrowBook(id) == BookSearchStatus.NotFound)
-      {
+      else if (borrowBook == BookSearchStatus.NotFound)
          Console.WriteLine("Book not found");
-      }
-      else 
+      else
          Console.WriteLine("You can't borrow this book because it is currently in use");
    }
    
    void PrintProceessReturnBook()
    {
-      Console.WriteLine("Enter Book Id:");
-      var id = _consoleCommandHandler.ReadString();
-      if (_consoleCommandHandler.ReturnBook(id) == BookSearchStatus.CorrectFound)
+      Console.WriteLine("\nEnter Book Id:");
+      
+      var returnBook = _consoleCommandHandler.ReturnBook();
+      
+      if (returnBook == BookSearchStatus.CorrectFound)
       {
          Console.WriteLine("You return book");
       }
-      else if (_consoleCommandHandler.ReturnBook(id) == BookSearchStatus.NotFound)
+      else if (returnBook == BookSearchStatus.NotFound)
       {
          Console.WriteLine("Book not found");
       }
@@ -134,12 +117,14 @@ public class Application
 
    void PrintBooksByTitle()
    {
-      Console.WriteLine("Enter Book Title:");
-      var title = _consoleCommandHandler.ReadString();
-      if (_consoleCommandHandler.GetBooksByTitle(title).Count >= 1)
+      Console.WriteLine("\nEnter Book Title:");
+      
+      var booksByTitle = _consoleCommandHandler.GetBooksByTitle();
+      
+      if (booksByTitle.Count >= 1)
       {
          Console.WriteLine("Book title found");
-         foreach (var book in _consoleCommandHandler.GetBooksByTitle(title))
+         foreach (var book in booksByTitle)
          {
             Console.WriteLine(book.ToString());
          }
@@ -149,12 +134,12 @@ public class Application
 
    void PrintBooksByAuthor()
    {
-      Console.WriteLine("Enter Book Author:");
-      var author = _consoleCommandHandler.ReadString();
-      if (_consoleCommandHandler.GetBooksByAuthor(author).Count >= 1)
+      var booksByAuthor = _consoleCommandHandler.GetBooksByAuthor();
+      
+      if (booksByAuthor.Count >= 1)
       {
-         Console.WriteLine("Book title found");
-         foreach (var book in _consoleCommandHandler.GetBooksByAuthor(author))
+         Console.WriteLine("Book author found");
+         foreach (var book in booksByAuthor)
          {
             Console.WriteLine(book.ToString());
          }

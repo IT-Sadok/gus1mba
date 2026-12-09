@@ -1,4 +1,6 @@
-﻿namespace Task1;
+﻿using System.Text.Json.Serialization;
+
+namespace Task1;
 
 public class Book
 {
@@ -7,11 +9,10 @@ public class Book
     public int Date { get; }
     public decimal Price { get; }
     public string Id { get; }
-    public BookStatus Status { get;set; } = BookStatus.Available;
+    [JsonInclude]
+    public BookStatus Status { get; private set; } = BookStatus.Available;
       
     
-    
-
     public Book(string title, string author, int date, decimal price, string id)
     {
         Title = title;
@@ -23,25 +24,23 @@ public class Book
 
     public bool UseBook()
     {
-        if (Status == BookStatus.Available)
-        {
-            Status = BookStatus.InUse;
-            return true ;
-        }
-        else
+        if (Status == BookStatus.InUse)
         {
             return false;
         }
+        Status = BookStatus.InUse;
+        return true ;
+        
     }
     
     public bool ReturnBook()
     {
-        if (Status == BookStatus.InUse)
+        if (Status == BookStatus.Available)
         {
-            Status = BookStatus.Available;
-            return true;
+            return false;
         }
-        return false;
+        Status = BookStatus.Available;
+        return true;
     }
 
     public override string ToString()

@@ -1,71 +1,56 @@
-﻿using System.Xml.Linq;
-
-namespace Task1;
+﻿namespace Task1;
 
 public class ServiceLibrary: IService
 {
-    private readonly IRepositoryLibrary repository;
-    private readonly List<Book> books;
+    private readonly IRepositoryLibrary _repository;
+    private readonly List<Book> _books;
     public ServiceLibrary( IRepositoryLibrary r)
     {
-        repository = r;
-        books = repository.Load();
+        _repository = r;
+        _books = _repository.Load();
     }
 
     public void AddBook(string title, string author, int year, decimal price, string id)
     {
-        foreach (var addBook in books)
-        {
-            if (addBook.Id == id)
-            {
-                throw new Exception("Invalid book ID");
-            }
+        var book = _books.FirstOrDefault(b => b.Id == id);
+        if (book == null)
+        { 
+            _books.Add(new Book(title, author, year, price, id));
+            _repository.Save(_books);
         }
-        books.Add(new Book(title, author, year, price, id));
-        repository.Save(books);
-    }
-    
-       
-
-    public List<Book> GetBookList()
-    {
-        if (books.Count >= 1)
-        return books.ToList();
         else
         {
-            throw new Exception("No books found");
+            throw new ArgumentException("Book already exists with the same Id!");
+
         }
+        
+    }
+    
+    public List<Book> GetBookList()
+    {
+        return _books.ToList();
     }
 
     public bool DeleteBookById(string id)
     {
-        var deleteBook = books.
-            Where(b=>b.Id == id ).FirstOrDefault();
-        if (deleteBook == null)
-        {
-            return false;
-        }
-        else 
-        {
-            books.Remove(deleteBook);
-            repository.Save(books);
-            return true;
-        }
+        var deleteBook = _books.FirstOrDefault(b => b.Id == id);
+        if (deleteBook == null) return false;
+        _books.Remove(deleteBook);
+        _repository.Save(_books);
+        return true;
     }
     
-    public List<Book> GetBooksByAuthor(string author)
-    {
-        return books.Where(b => b.Author == author).ToList();
-    }
+    public List<Book> GetBooksByAuthor(string author) 
+        =>_books.Where(b => b.Author == author).ToList();
+    
 
     public List<Book> GetBooksByTitle(string title)
-    {
-        return books.Where(b => b.Title == title).ToList();
-    }
+        => _books.Where(b => b.Title == title).ToList();
+    
 
-    public Book GetBookById(string id)
+    private Book? GetBookById(string id)
     {
-        var book = books.Where(b => b.Id == id).FirstOrDefault();
+        var book = _books.FirstOrDefault(b => b.Id == id);
         return book;
     }
 
@@ -75,29 +60,28 @@ public class ServiceLibrary: IService
         if (book == null)
         {
             return BookSearchStatus.NotFound;
-        }
-        else if (book.UseBook())
+        } 
+        if (!book.UseBook())
         {
-            repository.Save(books);
-            return BookSearchStatus.CorrectFound;
+            return BookSearchStatus.Error;
         }
-        else return BookSearchStatus.Error;
+        _repository.Save(_books);
+        return BookSearchStatus.CorrectFound;
     }
 
     public BookSearchStatus ReturnBook(string id)
     {
-        
         var book = GetBookById(id);
         if (book == null)
         {
             return BookSearchStatus.NotFound;
-        }
-        else if (book.ReturnBook())
+        } 
+        if (!book.ReturnBook())
         {
-            repository.Save(books);
-            return BookSearchStatus.CorrectFound;
+            return BookSearchStatus.Error;
         }
-        else return BookSearchStatus.Error;
+        _repository.Save(_books);
+        return BookSearchStatus.CorrectFound;
     }
     
     
