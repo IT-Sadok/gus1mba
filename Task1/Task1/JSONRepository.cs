@@ -3,7 +3,7 @@
 namespace Task1;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-public class JSONRepository: ILibrary
+public class JSONRepository: IRepositoryLibrary
 {
     private readonly string _path;
     

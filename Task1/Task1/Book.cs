@@ -7,7 +7,7 @@ public class Book
     public int Date { get; }
     public decimal Price { get; }
     public string Id { get; }
-    public BookStatus Status { get; set; } = BookStatus.Available;
+    public BookStatus Status { get;set; } = BookStatus.Available;
       
     
     
@@ -26,9 +26,12 @@ public class Book
         if (Status == BookStatus.Available)
         {
             Status = BookStatus.InUse;
-            return true;
+            return true ;
         }
-         return false;
+        else
+        {
+            return false;
+        }
     }
     
     public bool ReturnBook()

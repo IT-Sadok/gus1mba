@@ -2,20 +2,20 @@
 
 public class Application
 {
-   private readonly ConsoleInputOutput _consoleInputOutput;
+   private readonly ConsoleCommandHandler _consoleCommandHandler;
 
    private bool ApplicationRunning = true;
 
-   public Application(ConsoleInputOutput inputer)
+   public Application(ConsoleCommandHandler inputer)
    {
-      _consoleInputOutput = inputer;
+      _consoleCommandHandler = inputer;
    }
    public void StartApplication()
    {
       while (ApplicationRunning)
       {
          PrintTitleText();
-         if (!Int32.TryParse(Console.ReadLine(), out int startApp))
+         if (!int.TryParse(Console.ReadLine(), out int startApp))
          {
             Console.WriteLine("Please enter a valid number");
          }
@@ -25,25 +25,25 @@ public class Application
             switch (startApp)
             {
                case 1:
-                  _consoleInputOutput.PrintAddBook();
+                  PrintAddBook();
                   break;
                case 2:
-                  _consoleInputOutput.PrintDeleteBook();
+                  PrintDeleteBook();
                   break;
                case 3:
-                  _consoleInputOutput.PrintAllBooks();
+                  PrintAllBooks();
                   break;
                case 4:
-                  _consoleInputOutput.PrintProceessGetBook();
+                  PrintBorrowBook();
                   break;
                case 5:
-                  _consoleInputOutput.PrintProceessReturnBook();
+                  PrintProceessReturnBook();
                   break;
                case 6:
-                  _consoleInputOutput.PrintBooksByAuthor();
+                  PrintBooksByAuthor();
                   break;
                case 7:
-                  _consoleInputOutput.PrintBooksByTitle();
+                  PrintBooksByTitle();
                   break;
                case 0:
                   ApplicationRunning = false;
@@ -58,6 +58,107 @@ public class Application
    
    void PrintTitleText()
    {
-      Console.Write("1 - Add Book \n2 - Remove Book \n3 - View Books  \n4 - Get Book \n5 - Return Book \n6 - Find Book Author \n7 - Find Book Title \n0 - End app \nEnter your choice:");
+      Console.Write("1 - Add Book \n2 - Remove Book \n3 - View Books  \n4 - Get Book \n5 - Return Book \n6 - Find Book Author \n7 - Find Book Title \n0 - End app \nEnter your choice:\n");
+   }
+   
+   void PrintAddBook()
+   {
+      Console.WriteLine("Add Book");
+      Console.WriteLine("Enter Title:");
+      var title = _consoleCommandHandler.ReadString();
+      Console.WriteLine("Enter Author:}");
+      var author = _consoleCommandHandler.ReadString();
+      Console.WriteLine("Enter Year: }");
+      var year = _consoleCommandHandler.ReadInt();
+      Console.WriteLine("Enter Price: }");
+      var price = _consoleCommandHandler.ReadDecimal();
+      Console.WriteLine("Enter Book Id: }");
+      var bookId = _consoleCommandHandler.ReadString();
+      _consoleCommandHandler.AddBook(title, author, year, price, bookId);
+   }
+
+   void PrintDeleteBook()
+   {
+      Console.WriteLine("Enter Book Id:");
+      var bookId = _consoleCommandHandler.ReadString();
+      if (_consoleCommandHandler.DeleteBook(bookId))
+      {
+         Console.WriteLine("Book deleted");
+      }
+      else
+      {
+         Console.WriteLine("Book not found");
+      }
+      
+   }
+
+   void PrintAllBooks()
+   {
+      foreach (var book in _consoleCommandHandler.GetAllBooks())
+      {
+         Console.WriteLine(book.ToString());
+      }
+   }
+
+   void PrintBorrowBook()
+   {
+      Console.WriteLine("Enter Book Id:");
+      var id = _consoleCommandHandler.ReadString();
+      if (_consoleCommandHandler.BorrowBook(id) == BookSearchStatus.CorrectFound)
+      {
+         Console.WriteLine("You get book");
+      }
+      else if (_consoleCommandHandler.BorrowBook(id) == BookSearchStatus.NotFound)
+      {
+         Console.WriteLine("Book not found");
+      }
+      else 
+         Console.WriteLine("You can't borrow this book because it is currently in use");
+   }
+   
+   void PrintProceessReturnBook()
+   {
+      Console.WriteLine("Enter Book Id:");
+      var id = _consoleCommandHandler.ReadString();
+      if (_consoleCommandHandler.ReturnBook(id) == BookSearchStatus.CorrectFound)
+      {
+         Console.WriteLine("You return book");
+      }
+      else if (_consoleCommandHandler.ReturnBook(id) == BookSearchStatus.NotFound)
+      {
+         Console.WriteLine("Book not found");
+      }
+      else 
+         Console.WriteLine("You can't return this book because it is currently avaible");
+   }
+
+   void PrintBooksByTitle()
+   {
+      Console.WriteLine("Enter Book Title:");
+      var title = _consoleCommandHandler.ReadString();
+      if (_consoleCommandHandler.GetBooksByTitle(title).Count >= 1)
+      {
+         Console.WriteLine("Book title found");
+         foreach (var book in _consoleCommandHandler.GetBooksByTitle(title))
+         {
+            Console.WriteLine(book.ToString());
+         }
+      }
+      else Console.WriteLine("Book title not found");
+   }
+
+   void PrintBooksByAuthor()
+   {
+      Console.WriteLine("Enter Book Author:");
+      var author = _consoleCommandHandler.ReadString();
+      if (_consoleCommandHandler.GetBooksByAuthor(author).Count >= 1)
+      {
+         Console.WriteLine("Book title found");
+         foreach (var book in _consoleCommandHandler.GetBooksByAuthor(author))
+         {
+            Console.WriteLine(book.ToString());
+         }
+      }
+      else Console.WriteLine("Book title not found");
    }
 }

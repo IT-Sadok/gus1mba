@@ -2,7 +2,7 @@
 
 namespace Task1;
 
-public interface ILibrary
+public interface IRepositoryLibrary
 {
      public void Save(List<Book> books);
      public List<Book> Load();

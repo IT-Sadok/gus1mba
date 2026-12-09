@@ -1,10 +1,12 @@
-﻿namespace Task1;
+﻿using System.Xml.Linq;
 
-public class ServiceLibrary
+namespace Task1;
+
+public class ServiceLibrary: IService
 {
-    private readonly ILibrary repository;
+    private readonly IRepositoryLibrary repository;
     private readonly List<Book> books;
-    public ServiceLibrary( ILibrary r)
+    public ServiceLibrary( IRepositoryLibrary r)
     {
         repository = r;
         books = repository.Load();
@@ -27,7 +29,12 @@ public class ServiceLibrary
 
     public List<Book> GetBookList()
     {
-        return books;
+        if (books.Count >= 1)
+        return books.ToList();
+        else
+        {
+            throw new Exception("No books found");
+        }
     }
 
     public bool DeleteBookById(string id)
@@ -51,15 +58,48 @@ public class ServiceLibrary
         return books.Where(b => b.Author == author).ToList();
     }
 
-    public List<Book> GetBooksByTitile(string title)
+    public List<Book> GetBooksByTitle(string title)
     {
         return books.Where(b => b.Title == title).ToList();
     }
 
-    public Book GetBookById(string unique)
+    public Book GetBookById(string id)
     {
-        var book = books.Where(b => b.Id == unique).FirstOrDefault();
+        var book = books.Where(b => b.Id == id).FirstOrDefault();
         return book;
     }
+
+    public BookSearchStatus BorrowBook(string id)
+    {
+        var book = GetBookById(id);
+        if (book == null)
+        {
+            return BookSearchStatus.NotFound;
+        }
+        else if (book.UseBook())
+        {
+            repository.Save(books);
+            return BookSearchStatus.CorrectFound;
+        }
+        else return BookSearchStatus.Error;
+    }
+
+    public BookSearchStatus ReturnBook(string id)
+    {
+        
+        var book = GetBookById(id);
+        if (book == null)
+        {
+            return BookSearchStatus.NotFound;
+        }
+        else if (book.ReturnBook())
+        {
+            repository.Save(books);
+            return BookSearchStatus.CorrectFound;
+        }
+        else return BookSearchStatus.Error;
+    }
+    
+    
     
 }
