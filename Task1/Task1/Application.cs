@@ -2,13 +2,13 @@
 
 public class Application
 {
-   private readonly ConsoleCommandHandler _consoleCommandHandler;
+   private readonly IService _serviceLibrary;
 
    private bool _applicationRunning = true;
 
-   public Application(ConsoleCommandHandler inputer)
+   public Application(IService service)
    {
-      _consoleCommandHandler = inputer;
+      _serviceLibrary = service;
    }
    public void StartApplication()
    {
@@ -63,21 +63,26 @@ public class Application
    
    void PrintAddBook()
    {
-      _consoleCommandHandler.AddBook();
+      var title = ReadString("\nEnter Book Title:");
+      var author = ReadString("Enter Author:");
+      var year = ReadInt("Enter Year:");
+      var price = ReadDecimal("Enter Price:");
+      var id = ReadString("Enter Id:");
+      _serviceLibrary.AddBook(title, author, year, price, id);
    }
 
    void PrintDeleteBook()
    {
-      if (_consoleCommandHandler.DeleteBook())
+      var id = ReadString("Enter Id:");   
+      if (_serviceLibrary.DeleteBookById(id))
       {
          Console.WriteLine("\nBook deleted");
       }
-      
    }
 
    void PrintAllBooks()
    {
-      foreach (var book in _consoleCommandHandler.GetAllBooks())
+      foreach (var book in _serviceLibrary.GetBookList())
       {
          Console.WriteLine(book.ToString());
       }
@@ -85,9 +90,8 @@ public class Application
 
    void PrintBorrowBook()
    {
-      Console.WriteLine("\nEnter Book Id:");
-      
-      var borrowBook = _consoleCommandHandler.BorrowBook();
+      var id = ReadString("Enter Book Id:");
+      var borrowBook = _serviceLibrary.BorrowBook(id);
 
       if (borrowBook == BookSearchStatus.CorrectFound)
          Console.WriteLine("You get book");
@@ -99,9 +103,9 @@ public class Application
    
    void PrintProceessReturnBook()
    {
-      Console.WriteLine("\nEnter Book Id:");
+      var id = ReadString("Enter Book Id:");
       
-      var returnBook = _consoleCommandHandler.ReturnBook();
+      var returnBook = _serviceLibrary.ReturnBook(id);
       
       if (returnBook == BookSearchStatus.CorrectFound)
       {
@@ -117,9 +121,9 @@ public class Application
 
    void PrintBooksByTitle()
    {
-      Console.WriteLine("\nEnter Book Title:");
+      var title = ReadString("Enter Book Title:");
       
-      var booksByTitle = _consoleCommandHandler.GetBooksByTitle();
+      var booksByTitle = _serviceLibrary.GetBooksByTitle(title);
       
       if (booksByTitle.Count >= 1)
       {
@@ -134,7 +138,8 @@ public class Application
 
    void PrintBooksByAuthor()
    {
-      var booksByAuthor = _consoleCommandHandler.GetBooksByAuthor();
+      var author = ReadString("Enter Author:");
+      var booksByAuthor = _serviceLibrary.GetBooksByAuthor(author);
       
       if (booksByAuthor.Count >= 1)
       {
@@ -145,5 +150,36 @@ public class Application
          }
       }
       else Console.WriteLine("Book title not found");
+   }
+   
+   private string ReadString(string message)
+   {
+      Console.WriteLine(message);
+      var line = Console.ReadLine(); 
+      if (string.IsNullOrEmpty(line))
+      {
+         throw new ArgumentException("Text cannot be empty");
+      }
+      return line;
+   }
+
+   private int ReadInt(string message)
+   {
+      Console.WriteLine(message);
+      if (!int.TryParse(Console.ReadLine(), out int input))
+      {
+         throw new Exception("Invalid year");
+      }
+      return input;
+   }
+
+   private decimal ReadDecimal(string message)
+   {
+      Console.WriteLine(message);
+      if (!decimal.TryParse(Console.ReadLine(), out decimal price))
+      {
+         throw new Exception("Invalid price");
+      }
+      return price;
    }
 }
