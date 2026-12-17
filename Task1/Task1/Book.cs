@@ -4,10 +4,10 @@ namespace Task1;
 
 public class Book
 {
-    public string Title { get; }
-    public string Author { get; }
-    public int Date { get; }
-    public decimal Price { get; }
+    public string Title { get; set; }
+    public string Author { get; set; }
+    public int Date { get; set; }
+    public decimal Price { get; set; }
     public string Id { get; }
     [JsonInclude]
     public BookStatus Status { get; private set; } = BookStatus.Available;
