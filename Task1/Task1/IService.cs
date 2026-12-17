@@ -9,5 +9,5 @@ public interface IService
     public BookSearchStatus BorrowBook(string id);
     public List<Book> GetBooksByTitle(string title);
     public BookSearchStatus ReturnBook(string id);
-
+    public string ChangeBookInformationByIdBook(string id, string title, string author, int year, decimal price);
 }
